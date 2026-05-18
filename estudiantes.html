@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Estudiantes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav>
+<h1>Contaduría Pública</h1>
+
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="etica-profesional.html">Ética Profesional</a></li>
+<li><a href="estudiantes.html">Estudiantes</a></li>
+<li><a href="analisis.html">Análisis</a></li>
+<li><a href="recomendaciones.html">Recomendaciones</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section>
+
+<div class="contenedor">
+
+<h2>Estudiantes</h2>
+
+<input id="nombre" placeholder="Nombre">
+<input id="codigo" placeholder="Código">
+
+<button onclick="agregar()">Agregar Estudiante</button>
+
+<div id="lista"></div>
+
+</div>
+
+</section>
+
+<script>
+
+let estudiantes = JSON.parse(localStorage.getItem("estudiantes")) || [];
+
+/* =========================
+   AGREGAR
+========================= */
+
+function agregar(){
+
+if(estudiantes.length >= 5){
+alert("Solo 5 estudiantes permitidos");
+return;
+}
+
+if(nombre.value === "" || codigo.value === ""){
+alert("Completa los datos");
+return;
+}
+
+estudiantes.push({
+nombre: nombre.value,
+codigo: codigo.value,
+imagenes: []
+});
+
+guardar();
+}
+
+/* =========================
+   GUARDAR
+========================= */
+
+function guardar(){
+localStorage.setItem("estudiantes", JSON.stringify(estudiantes));
+mostrar();
+}
+
+/* =========================
+   MOSTRAR
+========================= */
+
+function mostrar(){
+
+lista.innerHTML = "";
+
+estudiantes.forEach((e, i) => {
+
+lista.innerHTML += `
+
+<div class="estudiante">
+
+<h3>${e.nombre}</h3>
+<p>Código: ${e.codigo}</p>
+
+<button onclick="subir(${i})">Subir imágenes</button>
+
+<div>
+
+${(e.imagenes || []).map((img, index) => `
+<div style="display:inline-block;position:relative;margin:5px;">
+
+<img src="${img}"
+onclick="verImagen('${img}')"
+style="width:80px;height:80px;object-fit:cover;border-radius:6px;cursor:pointer;">
+
+<button onclick="eliminarImagen(${i},${index})"
+style="position:absolute;top:0;right:0;background:red;color:white;border:none;border-radius:50%;width:20px;height:20px;">
+x
+</button>
+
+</div>
+`).join("")}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* =========================
+   SUBIR IMÁGENES
+========================= */
+
+function subir(index){
+
+let win = window.open("", "", "width=500,height=400");
+
+win.document.write(`
+
+<h2>Subir imágenes</h2>
+
+<input type="file" id="file" multiple accept="image/*">
+
+<br><br>
+
+<button onclick="subirImgs()">Guardar</button>
+
+<script>
+
+function subirImgs(){
+
+let files = document.getElementById('file').files;
+
+if(!files.length){
+alert("Selecciona imágenes");
+return;
+}
+
+let images = [];
+let count = 0;
+
+for(let i=0;i<files.length;i++){
+
+let reader = new FileReader();
+
+reader.onload = function(e){
+
+images.push(e.target.result);
+count++;
+
+if(count === files.length){
+
+window.opener.guardarImgs(${index}, images);
+
+alert("Imágenes guardadas");
+window.close();
+
+}
+
+}
+
+reader.readAsDataURL(files[i]);
+
+}
+
+}
+
+<\/script>
+
+`);
+
+}
+
+/* =========================
+   GUARDAR IMÁGENES
+========================= */
+
+window.guardarImgs = function(index, imgs){
+
+estudiantes[index].imagenes =
+(estudiantes[index].imagenes || []).concat(imgs);
+
+guardar();
+
+}
+
+/* =========================
+   ELIMINAR IMAGEN
+========================= */
+
+window.eliminarImagen = function(estIndex, imgIndex){
+
+estudiantes[estIndex].imagenes.splice(imgIndex, 1);
+
+guardar();
+
+}
+
+/* =========================
+   VER IMAGEN GRANDE
+========================= */
+
+function verImagen(src){
+
+let win = window.open("", "", "width=800,height=600");
+
+win.document.write(`
+
+<body style="margin:0;display:flex;justify-content:center;align-items:center;background:black;">
+
+<img src="${src}" style="max-width:100%;max-height:100%;">
+
+</body>
+
+`);
+
+}
+
+/* =========================
+   INICIALIZAR
+========================= */
+
+mostrar();
+
+</script>
+
+</body>
+</html>

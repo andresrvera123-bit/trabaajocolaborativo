@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ética Profesional</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav>
+<h1>Contaduría Pública</h1>
+
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="etica-profesional.html">Ética Profesional</a></li>
+<li><a href="estudiantes.html">Estudiantes</a></li>
+<li><a href="analisis.html">Análisis</a></li>
+<li><a href="recomendaciones.html">Recomendaciones</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section>
+
+<div class="contenedor">
+
+<h2>Ética Profesional</h2>
+
+<img class="imagen"
+src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop">
+
+<p>
+Escribe un texto relacionado con la ética profesional (máximo 300 palabras).
+</p>
+
+<textarea id="texto" placeholder="Escribe aquí tu texto..."></textarea>
+
+<button onclick="guardarTexto()">Guardar Texto</button>
+
+<p id="contador"></p>
+
+<div id="resultado"></div>
+
+</div>
+
+</section>
+
+<script>
+
+/* ==============================
+   CONTADOR DE PALABRAS
+============================== */
+
+const textarea = document.getElementById("texto");
+const contador = document.getElementById("contador");
+
+textarea.addEventListener("input", function(){
+
+let palabras = textarea.value.trim().split(/\s+/).filter(Boolean).length;
+
+contador.innerText = "Palabras: " + palabras + " / 300";
+
+if(palabras > 300){
+contador.style.color = "red";
+}else{
+contador.style.color = "green";
+}
+
+});
+
+/* ==============================
+   GUARDAR TEXTO
+============================== */
+
+function guardarTexto(){
+
+let texto = textarea.value.trim();
+
+let palabras = texto.split(/\s+/).filter(Boolean).length;
+
+if(palabras > 300){
+alert("El texto supera las 300 palabras");
+return;
+}
+
+localStorage.setItem("eticaTexto", texto);
+
+mostrarTexto();
+
+alert("Texto guardado correctamente");
+
+}
+
+/* ==============================
+   MOSTRAR TEXTO GUARDADO
+============================== */
+
+function mostrarTexto(){
+
+let texto = localStorage.getItem("eticaTexto");
+
+if(texto){
+
+document.getElementById("resultado").innerHTML = `
+<div class="estudiante">
+<h3>Texto Guardado</h3>
+<p>${texto}</p>
+</div>
+`;
+
+}
+
+}
+
+mostrarTexto();
+
+</script>
+
+</body>
+</html>

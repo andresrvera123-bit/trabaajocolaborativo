@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página Principal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav>
+<h1>Contaduría Pública</h1>
+
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="eticaprofesional.html">Ética Profesional</a></li>
+<li><a href="estudiantes.html">Estudiantes</a></li>
+<li><a href="analisis.html">Análisis</a></li>
+<li><a href="recomendaciones.html">Recomendaciones</a></li>
+</ul>
+
+</nav>
+</header>
+
+<section class="inicio">
+<div>
+<h2>Ética y Responsabilidad</h2>
+<p>Bienvenido al sistema de contaduría pública.</p>
+</div>
+</section>
+
+</body>
+</html>
+<script>
+
+function guardarTodoElSistema(){
+
+let backup = {
+estudiantes: JSON.parse(localStorage.getItem("estudiantes")) || [],
+eticaTexto: localStorage.getItem("eticaTexto") || "",
+analisis: localStorage.getItem("analisis") || "",
+recomendaciones: localStorage.getItem("recomendaciones") || ""
+};
+
+let blob = new Blob([JSON.stringify(backup, null, 2)], {
+type: "application/json"
+});
+
+let url = URL.createObjectURL(blob);
+
+let a = document.createElement("a");
+a.href = url;
+a.download = "backup_sistema_contaduria.json";
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+</script>

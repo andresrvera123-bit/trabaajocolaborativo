@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recomendaciones</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<h1>Contaduría Pública</h1>
+
+<ul>
+
+<li><a href="index.html" target="_blank">Página Principal</a></li>
+
+<li><a href="eticaprofesional.html" target="_blank">Ética Profesional</a></li>
+
+<li><a href="estudiantes.html" target="_blank">Estudiantes</a></li>
+
+<li><a href="analisis.html" target="_blank">Análisis</a></li>
+
+<li><a href="recomendaciones.html" target="_blank">Recomendaciones</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="seccion">
+
+<div class="contenedor">
+
+<h2>Recomendaciones Éticas</h2>
+
+<img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop"
+class="imagen">
+
+<textarea id="recomendacion"
+placeholder="Escribe recomendaciones"></textarea>
+
+<button onclick="guardarRecomendacion()">
+Guardar Recomendación
+</button>
+
+<div id="recomendacionGuardada"></div>
+
+</div>
+
+</section>
+
+<script>
+
+function guardarRecomendacion(){
+
+let texto =
+document.getElementById("recomendacion").value;
+
+localStorage.setItem(
+"recomendacion",
+texto
+);
+
+mostrarRecomendacion();
+
+alert("Recomendación guardada");
+
+}
+
+function mostrarRecomendacion(){
+
+let texto =
+localStorage.getItem("recomendacion");
+
+if(texto){
+
+document.getElementById(
+"recomendacionGuardada"
+).innerHTML = `
+
+<div class="guardado">
+
+<h3>Recomendación Guardada</h3>
+
+<p>${texto}</p>
+
+</div>
+
+`;
+
+}
+
+}
+
+mostrarRecomendacion();
+
+</script>
+
+</body>
+</html>
